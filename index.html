@@ -70,8 +70,6 @@ footer a{color:var(--teal);text-decoration:none}
 .cs-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
 .cs-b{font-family:inherit;font-size:.88rem;font-weight:700;background:var(--teal);color:#0F1415;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .cs-b.play{background:#D93025;color:#fff;box-shadow:0 0 0 3px rgba(255,179,173,.6)}
-#cs-stop{position:fixed;left:14px;right:14px;bottom:14px;max-width:732px;margin:0 auto;display:none;z-index:50;background:#D93025;color:#fff;border:0;border-radius:999px;padding:14px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer}
-#cs-stop.show{display:block}
 .cs-leg{font-size:.78rem;color:var(--dim);margin:4px 0 8px}
 #cs-sec .cs-ex{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 12px}
 .cs-exh{font-size:.8rem;color:var(--teal);font-weight:700}
@@ -130,7 +128,6 @@ footer a{color:var(--teal);text-decoration:none}
   <div class="keyrow"><label for="cs-key">調 Key</label><select id="cs-key"></select></div>
   <div id="cs-list"></div>
 </div>
-<button id="cs-stop" type="button">■ 停止 Stop</button>
 
 <div class="card explain">
   <h2>接下來<span class="en">NEXT</span></h2>
@@ -228,14 +225,14 @@ footer a{color:var(--teal);text-decoration:none}
   function cost(rn,sc,k){return sc.s.reduce(function(t,x,j){return t+sp(rn,sc.l[j],x,k)[1]},0)}
   function pick(r,k){var c=cands(k),best=c[0],bc=1e9;c.forEach(function(n){var t=cost(n,SC[r.sc],k)+(r.alt?cost(n,SC[r.alt],k):0);if(t<bc){bc=t;best=n}});return best}
   var K=0,ac=null,gain=null,timers=[],cur=null;
-  var keysel=document.getElementById("cs-key"),list=document.getElementById("cs-list"),stopbar=document.getElementById("cs-stop");
+  var keysel=document.getElementById("cs-key"),list=document.getElementById("cs-list");
   var labels=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
   function lab(k){var c=cands(k);return c.length?(CS_SPELL==="auto"?labels[k]:c[0]):labels[k]}
   keysel.innerHTML=ROOTS.map(function(k){return '<option value="'+k+'">'+lab(k)+'</option>'}).join("");
   function ctx(){if(!ac){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state!=="running")ac.resume();return ac}
   function stop(){timers.forEach(clearTimeout);timers=[];if(gain&&ac){try{gain.gain.cancelScheduledValues(0);gain.gain.setTargetAtTime(0,ac.currentTime,.03)}catch(e){}}
     if(cur){cur.classList.remove("play");cur.textContent=cur.getAttribute("data-l");cur=null}
-    stopbar.classList.remove("show");document.querySelectorAll(".cs-n.on").forEach(function(e){e.classList.remove("on")})}
+    document.querySelectorAll(".cs-n.on").forEach(function(e){e.classList.remove("on")})}
   function tone(semi,t0,dur,vol){var a=ac;semi+=(K>6?K-12:K);var f=261.6256*Math.pow(2,semi/12);
     [[1,1],[2,.35],[3,.12]].forEach(function(p){var o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f*p[0];
       g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol*p[1],t0+.012);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);
@@ -248,7 +245,7 @@ footer a{color:var(--teal);text-decoration:none}
     var rows=document.querySelectorAll("#cs"+i+" .cs-row"),row=rows[key?1:0].children;
     up.forEach(function(s,j){tone(s,t+j*step,.7,.2);timers.push(setTimeout(function(){Array.prototype.forEach.call(row,function(c){c.classList.remove("on")});var c=row[s===12?0:sc.s.indexOf(s)];if(c)c.classList.add("on")},j*step*1000))});
     return up.length*step+.7}
-  window.csTg=function(b,i,key){if(b===cur){stop();return}var d=key===undefined?chord(i):scale(i,key||null);if(!d)return;b.setAttribute("data-l",b.textContent);b.textContent="■ 停止 Stop";b.classList.add("play");cur=b;stopbar.classList.add("show");timers.push(setTimeout(stop,d*1000+200))};
+  window.csTg=function(b,i,key){if(b===cur){stop();return}var d=key===undefined?chord(i):scale(i,key||null);if(!d)return;b.setAttribute("data-l",b.textContent);b.textContent="■ 停止 Stop";b.classList.add("play");cur=b;timers.push(setTimeout(stop,d*1000+200))};
   function cells(k,ct,rn){var sc=SC[k];return '<div class="cs-row">'+names(rn,sc,K).map(function(n,j){return '<div class="cs-n'+(ct&&ct.indexOf(sc.s[j])>-1?' ct':'')+'" data-s="'+sc.s[j]+'">'+n+'</div>'}).join("")+'</div>'}
   function head(rn,k){return '<span class="cs-sc"><span class="ar">→</span> '+rn+' '+(k==="wh"?'全半減音階<span class="lat">whole-half diminished</span>':SN[k][0]+'<span class="lat">'+SN[k][1]+'</span>')+'</span>'}
   function sname(k){return k==="wh"?"全半減音階":SN[k][0]}
@@ -258,7 +255,7 @@ footer a{color:var(--teal);text-decoration:none}
      (r.alt?'<div class="cs-hd" style="margin-top:10px"><span class="cs-sc"><span class="ar">另一選擇 Alternative:</span> '+rn+' '+SN[r.alt][0]+'<span class="lat">'+SN[r.alt][1]+'</span></span></div>'+cells(r.alt,r.ct,rn):'')+
      '<div class="cs-btns"><button class="cs-b" type="button" onclick="csTg(this,'+i+')">▶ 和弦 Chord</button><button class="cs-b" type="button" onclick="csTg(this,'+i+',0)">▶ '+rn+' '+sname(r.sc)+'</button>'+
      (r.alt?'<button class="cs-b" type="button" onclick="csTg(this,'+i+',\''+r.alt+'\')">▶ '+rn+' '+sname(r.alt)+'</button>':'')+'</div></div>'}).join("")}
-  keysel.onchange=function(){K=+keysel.value;render()};stopbar.onclick=stop;render();
+  keysel.onchange=function(){K=+keysel.value;render()};render();
 })();
 </script>
 </body>
