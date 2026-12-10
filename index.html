@@ -73,6 +73,10 @@ footer a{color:var(--teal);text-decoration:none}
 #cs-stop{position:fixed;left:14px;right:14px;bottom:14px;max-width:732px;margin:0 auto;display:none;z-index:50;background:#D93025;color:#fff;border:0;border-radius:999px;padding:14px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 #cs-stop.show{display:block}
 .cs-leg{font-size:.78rem;color:var(--dim);margin:4px 0 8px}
+#cs-sec .cs-ex{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 12px}
+.cs-exh{font-size:.8rem;color:var(--teal);font-weight:700}
+.cs-deg{margin:-2px 0 4px}
+.cs-deg div{flex:1;text-align:center;font-size:.78rem;color:var(--dim)}
 #cs-sec p.hint{font-size:.8rem;color:var(--dim);margin:2px 0 12px}
 .cs-leg i{display:inline-block;width:12px;height:12px;border:2px solid var(--gold);border-radius:3px;vertical-align:-2px}
 </style>
@@ -115,9 +119,14 @@ footer a{color:var(--teal);text-decoration:none}
 
 <div class="card explain" id="cs-sec">
   <h2>四、和弦與對應的音階<span class="en">CHORDS AND THEIR SCALES</span></h2>
-  <p>和弦和音階是同一批音的兩種排法:和弦把幾個音疊起來同時響,音階把音由低到高排成一列。一個七和弦(根音、三音、五音、七音)可以配一條包含它所有音的音階,這條音階就是這個和弦「對應的音階」。下面列出常見的五種七和弦和一個減三和弦。前四個對應七個教會調式裡的一個;減七和弦(dim7)不在七個調式裡,要用全半減音階。</p>
-  <p class="en">A chord and a scale are two ways of laying out the same notes: a chord stacks notes to sound together, a scale lines them up from low to high. A seventh chord (root, third, fifth, seventh) can be paired with a scale that contains all of its notes, and that scale is the chord's "corresponding scale". Below are five common seventh chords and one diminished triad. The first four each match one of the seven church modes; the diminished seventh (dim7) is not among the seven modes and uses the whole-half diminished scale.</p>
-  <p class="hint">按「和弦」聽和弦,按「音階」聽音階(上行再下行)。框起來的音是和弦音。上方可以換調,和弦名、音名和音高會一起移動。<br>Tap Chord to hear the chord, Scale to hear the scale (up, then down). Outlined notes are chord tones. Pick a key to move chord names, note names and pitch together.</p>
+  <p>三和弦,是把音階的第 1、3、5 音疊起來;再疊上第 7 音,就成了七和弦。每個調式的音階不同,同樣疊 1、3、5、7,疊出來的七和弦性質也不同:Ionian 是 maj7,Mixolydian 是屬七和弦(7),Dorian 是 m7,Locrian 是 m7b5。</p>
+  <p class="en">A triad stacks the 1st, 3rd and 5th notes of a scale; stacking the 7th on top makes a seventh chord. Each mode has a different scale, so stacking 1, 3, 5, 7 gives a different seventh chord: Ionian gives maj7, Mixolydian a dominant 7, Dorian m7, and Locrian m7b5.</p>
+  <div class="cs-ex"><div class="cs-exh">以 C Ionian 為例 · Example on C Ionian</div>
+    <div class="cs-row"><div class="cs-n ct">C</div><div class="cs-n">D</div><div class="cs-n ct">E</div><div class="cs-n">F</div><div class="cs-n ct">G</div><div class="cs-n">A</div><div class="cs-n ct">B</div></div>
+    <div class="cs-row cs-deg"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div></div>
+    <div class="cs-note">1-3-5 = C E G(C 大三和弦);加上第 7 音 B,就是 Cmaj7。<br>1-3-5 = C E G (the C major triad); adding the 7th, B, makes Cmaj7.</div>
+  </div>
+  <p class="hint">下面列出常見的五種七和弦和一個減三和弦。按「和弦」聽和弦,按「音階」聽音階(上行再下行)。框起來的音是和弦音。可以換調,和弦名、音名和音高會一起移動。<br>Below are five common seventh chords and one diminished triad. Tap Chord to hear the chord, Scale to hear the scale (up, then down). Outlined notes are chord tones. Pick a key to move chord names, note names and pitch together.</p>
   <div class="keyrow"><label for="cs-key">調 Key</label><select id="cs-key"></select></div>
   <div id="cs-list"></div>
 </div>
