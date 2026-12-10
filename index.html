@@ -58,7 +58,7 @@ footer a{color:var(--teal);text-decoration:none}
 .keyrow select{font-family:inherit;font-size:1rem;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
 .cs-card{border-top:1px solid var(--line);padding:14px 0 6px}
 .cs-card:first-of-type{border-top:none}
-.cs-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cs-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .cs-ch,.cs-sc{font-family:'Noto Serif TC',serif;font-size:1.3rem;font-weight:700;color:var(--gold)}
 .cs-sc .ar{font-family:'Noto Sans TC';color:var(--dim);font-weight:400;font-size:1rem}
 .cs-sc .lat{font-family:'Noto Sans TC';font-size:.78rem;color:var(--teal);font-weight:500;margin-left:6px}
@@ -242,12 +242,12 @@ footer a{color:var(--teal);text-decoration:none}
   window.csTg=function(b,i,key){if(b===cur){stop();return}var d=key===undefined?chord(i):scale(i,key||null);if(!d)return;b.setAttribute("data-l",b.textContent);b.textContent="■ 停止 Stop";b.classList.add("play");cur=b;stopbar.classList.add("show");timers.push(setTimeout(stop,d*1000+200))};
   function cells(k,ct,rn){var sc=SC[k];return '<div class="cs-row">'+names(rn,sc,K).map(function(n,j){return '<div class="cs-n'+(ct&&ct.indexOf(sc.s[j])>-1?' ct':'')+'" data-s="'+sc.s[j]+'">'+n+'</div>'}).join("")+'</div>'}
   function head(rn,k){return '<span class="cs-sc"><span class="ar">→</span> '+rn+' '+(k==="wh"?'全半減音階<span class="lat">whole-half diminished</span>':SN[k][0]+'<span class="lat">'+SN[k][1]+'</span>')+'</span>'}
+  function sbtn(i,k){return '<div class="cs-btns"><button class="cs-b" type="button" onclick="csTg(this,'+i+','+(k?"\'"+k+"\'":'0')+')">▶ 音階 Scale</button></div>'}
   function render(){stop();list.innerHTML=R.map(function(r,i){var rn=pick(r,K);
-    return '<div class="cs-card" id="cs'+i+'"><div class="cs-hd"><span class="cs-ch">'+rn+r.c+'</span>'+head(rn,r.sc)+'</div>'+cells(r.sc,r.ct,rn)+
+    return '<div class="cs-card" id="cs'+i+'"><div class="cs-hd"><span class="cs-ch">'+rn+r.c+'</span><button class="cs-b" type="button" onclick="csTg(this,'+i+')">▶ 和弦 Chord</button></div>'+
+     '<div class="cs-hd" style="margin-top:6px">'+head(rn,r.sc)+'</div>'+sbtn(i,"")+cells(r.sc,r.ct,rn)+
      (r.zh?'<div class="cs-note">'+r.zh+'<br>'+r.en+'</div>':'')+
-     (r.alt?'<div class="cs-hd" style="margin-top:10px"><span class="cs-sc"><span class="ar">另一選擇 Alternative:</span> '+rn+' '+SN[r.alt][0]+'<span class="lat">'+SN[r.alt][1]+'</span></span></div>'+cells(r.alt,r.ct,rn):'')+
-     '<div class="cs-btns"><button class="cs-b" type="button" onclick="csTg(this,'+i+')">▶ 和弦 Chord</button><button class="cs-b" type="button" onclick="csTg(this,'+i+',0)">▶ 音階 Scale</button>'+
-     (r.alt?'<button class="cs-b" type="button" onclick="csTg(this,'+i+',\''+r.alt+'\')">▶ '+rn+' '+SN[r.alt][0]+'</button>':'')+'</div></div>'}).join("")}
+     (r.alt?'<div class="cs-hd" style="margin-top:12px"><span class="cs-sc"><span class="ar">另一選擇 Alternative:</span> '+rn+' '+SN[r.alt][0]+'<span class="lat">'+SN[r.alt][1]+'</span></span></div>'+sbtn(i,r.alt)+cells(r.alt,r.ct,rn):'')+'</div>'}).join("")}
   keysel.onchange=function(){K=+keysel.value;render()};stopbar.onclick=stop;render();
 })();
 </script>
