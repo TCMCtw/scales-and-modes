@@ -52,6 +52,29 @@ h2 .en{font-family:'Noto Sans TC';font-size:.78rem;color:var(--dim);font-weight:
 .links a{color:var(--teal);text-decoration:none;font-weight:700}
 footer{text-align:center;color:var(--dim);font-size:.74rem;margin-top:30px;line-height:1.9}
 footer a{color:var(--teal);text-decoration:none}
+
+/* ---- section 4: chords and scales ---- */
+.keyrow{display:flex;align-items:center;gap:10px;margin:4px 0 6px;font-size:.88rem;color:var(--dim)}
+.keyrow select{font-family:inherit;font-size:1rem;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
+.cs-card{border-top:1px solid var(--line);padding:14px 0 6px}
+.cs-card:first-of-type{border-top:none}
+.cs-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cs-ch,.cs-sc{font-family:'Noto Serif TC',serif;font-size:1.3rem;font-weight:700;color:var(--gold)}
+.cs-sc .ar{font-family:'Noto Sans TC';color:var(--dim);font-weight:400;font-size:1rem}
+.cs-sc .lat{font-family:'Noto Sans TC';font-size:.78rem;color:var(--teal);font-weight:500;margin-left:6px}
+.cs-note{font-size:.8rem;color:var(--dim);margin:4px 0}
+.cs-row{display:flex;gap:4px;margin:8px 0}
+.cs-n{flex:1;min-width:0;text-align:center;padding:9px 0;border-radius:10px;background:var(--card2);color:var(--ink);font-weight:700;font-size:.92rem;border:2px solid transparent}
+.cs-n.ct{border-color:var(--gold);color:var(--gold)}
+.cs-n.on{background:var(--gold);color:#141819}
+.cs-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+.cs-b{font-family:inherit;font-size:.88rem;font-weight:700;background:var(--teal);color:#0F1415;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.cs-b.play{background:#D93025;color:#fff;box-shadow:0 0 0 3px rgba(255,179,173,.6)}
+#cs-stop{position:fixed;left:14px;right:14px;bottom:14px;max-width:732px;margin:0 auto;display:none;z-index:50;background:#D93025;color:#fff;border:0;border-radius:999px;padding:14px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+#cs-stop.show{display:block}
+.cs-leg{font-size:.78rem;color:var(--dim);margin:4px 0 8px}
+#cs-sec p.hint{font-size:.8rem;color:var(--dim);margin:2px 0 12px}
+.cs-leg i{display:inline-block;width:12px;height:12px;border:2px solid var(--gold);border-radius:3px;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -89,6 +112,16 @@ footer a{color:var(--teal);text-decoration:none}
 <div class="modeblock"><div class="modehead"><span class="m">A 為中心 · Aeolian<span class="lat">自然小調</span></span><span class="s">唱名起點 la · starts on la</span><button class="playall" type="button" aria-label="播放整個音階 Play whole scale">▶ 整個音階</button></div><svg class="staff" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="notation"><line x1="4" y1="32" x2="316" y2="32" stroke="#7E8A86" stroke-width="1"/><line x1="4" y1="42" x2="316" y2="42" stroke="#7E8A86" stroke-width="1"/><line x1="4" y1="52" x2="316" y2="52" stroke="#7E8A86" stroke-width="1"/><line x1="4" y1="62" x2="316" y2="62" stroke="#7E8A86" stroke-width="1"/><line x1="4" y1="72" x2="316" y2="72" stroke="#7E8A86" stroke-width="1"/><g transform="translate(6,72) scale(0.04,-0.04)"><path d="M376 415C374 427 376 428 382 434C398 449 419 470 438 491C522 583 572 702 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C233 498 164 437 112 373C43 287 0 194 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 792 497 728 419 650C403 634 379 611 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z" fill="#EDEDE8"/></g><g transform="translate(57.5,57.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(92.5,52.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(127.5,47.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(162.5,42.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(197.5,37.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(232.5,32.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(267.5,27.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><line x1="293.5" y1="22.0" x2="311.5" y2="22.0" stroke="#7E8A86" stroke-width="1"/><g transform="translate(302.5,22.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g></svg><div class="noterow"><button class="nb" data-midi="69" aria-label="A4 la"><span class="nname">A</span><span class="nsyl">la</span></button><button class="nb" data-midi="71" aria-label="B4 ti"><span class="nname">B</span><span class="nsyl">ti</span></button><button class="nb" data-midi="72" aria-label="C5 do"><span class="nname">C</span><span class="nsyl">do</span></button><button class="nb" data-midi="74" aria-label="D5 re"><span class="nname">D</span><span class="nsyl">re</span></button><button class="nb" data-midi="76" aria-label="E5 mi"><span class="nname">E</span><span class="nsyl">mi</span></button><button class="nb" data-midi="77" aria-label="F5 fa"><span class="nname">F</span><span class="nsyl">fa</span></button><button class="nb" data-midi="79" aria-label="G5 sol"><span class="nname">G</span><span class="nsyl">sol</span></button><button class="nb" data-midi="81" aria-label="A5 la"><span class="nname">A</span><span class="nsyl">la</span></button></div></div>
 <div class="modeblock"><div class="modehead"><span class="m">B 為中心 · Locrian<span class="lat">洛克里安</span></span><span class="s">唱名起點 ti · starts on ti</span><button class="playall" type="button" aria-label="播放整個音階 Play whole scale">▶ 整個音階</button></div><svg class="staff" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="notation"><line x1="4" y1="32" x2="316" y2="32" stroke="#7E8A86" stroke-width="1"/><line x1="4" y1="42" x2="316" y2="42" stroke="#7E8A86" stroke-width="1"/><line x1="4" y1="52" x2="316" y2="52" stroke="#7E8A86" stroke-width="1"/><line x1="4" y1="62" x2="316" y2="62" stroke="#7E8A86" stroke-width="1"/><line x1="4" y1="72" x2="316" y2="72" stroke="#7E8A86" stroke-width="1"/><g transform="translate(6,72) scale(0.04,-0.04)"><path d="M376 415C374 427 376 428 382 434C398 449 419 470 438 491C522 583 572 702 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C233 498 164 437 112 373C43 287 0 194 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 792 497 728 419 650C403 634 379 611 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z" fill="#EDEDE8"/></g><g transform="translate(57.5,52.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(92.5,47.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(127.5,42.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(162.5,37.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(197.5,32.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><g transform="translate(232.5,27.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><line x1="258.5" y1="22.0" x2="276.5" y2="22.0" stroke="#7E8A86" stroke-width="1"/><g transform="translate(267.5,22.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g><line x1="293.5" y1="22.0" x2="311.5" y2="22.0" stroke="#7E8A86" stroke-width="1"/><g transform="translate(302.5,17.0) rotate(-16)"><ellipse rx="5.4" ry="3.9" fill="#EDEDE8"/><ellipse rx="3.3" ry="1.9" fill="#1E2426"/></g></svg><div class="noterow"><button class="nb" data-midi="71" aria-label="B4 ti"><span class="nname">B</span><span class="nsyl">ti</span></button><button class="nb" data-midi="72" aria-label="C5 do"><span class="nname">C</span><span class="nsyl">do</span></button><button class="nb" data-midi="74" aria-label="D5 re"><span class="nname">D</span><span class="nsyl">re</span></button><button class="nb" data-midi="76" aria-label="E5 mi"><span class="nname">E</span><span class="nsyl">mi</span></button><button class="nb" data-midi="77" aria-label="F5 fa"><span class="nname">F</span><span class="nsyl">fa</span></button><button class="nb" data-midi="79" aria-label="G5 sol"><span class="nname">G</span><span class="nsyl">sol</span></button><button class="nb" data-midi="81" aria-label="A5 la"><span class="nname">A</span><span class="nsyl">la</span></button><button class="nb" data-midi="83" aria-label="B5 ti"><span class="nname">B</span><span class="nsyl">ti</span></button></div></div>
 </div>
+
+<div class="card explain" id="cs-sec">
+  <h2>四、和弦與對應的音階<span class="en">CHORDS AND THEIR SCALES</span></h2>
+  <p>和弦和音階是同一批音的兩種排法:和弦把幾個音疊起來同時響,音階把音由低到高排成一列。一個七和弦(根音、三音、五音、七音)可以配一條包含它所有音的音階,這條音階就是這個和弦「對應的音階」。下面列出常見的五種七和弦和一個減三和弦。前四個對應七個教會調式裡的一個;減七和弦(dim7)不在七個調式裡,要用全半減音階。</p>
+  <p class="en">A chord and a scale are two ways of laying out the same notes: a chord stacks notes to sound together, a scale lines them up from low to high. A seventh chord (root, third, fifth, seventh) can be paired with a scale that contains all of its notes, and that scale is the chord's "corresponding scale". Below are five common seventh chords and one diminished triad. The first four each match one of the seven church modes; the diminished seventh (dim7) is not among the seven modes and uses the whole-half diminished scale.</p>
+  <p class="hint">按「和弦」聽和弦,按「音階」聽音階(上行再下行)。框起來的音是和弦音。上方可以換調,和弦名、音名和音高會一起移動。<br>Tap Chord to hear the chord, Scale to hear the scale (up, then down). Outlined notes are chord tones. Pick a key to move chord names, note names and pitch together.</p>
+  <div class="keyrow"><label for="cs-key">調 Key</label><select id="cs-key"></select></div>
+  <div id="cs-list"></div>
+</div>
+<button id="cs-stop" type="button">■ 停止 Stop</button>
 
 <div class="card explain">
   <h2>接下來<span class="en">NEXT</span></h2>
@@ -154,6 +187,68 @@ footer a{color:var(--teal);text-decoration:none}
     if(!midis.length) return;
     btn.addEventListener('click', function(){ playScale(midis, nbs, btn); });
   });
+})();
+</script>
+
+<script>
+/* chords-and-scales section. Spelling preference: change CS_SPELL to "auto" (fewest accidentals per card),
+   "flat" (Db Eb Gb Ab Bb) or "sharp" (C# D# F# G# A#) to flip how black-key roots are written. */
+(function(){
+  var CS_SPELL="auto";
+  var LET=["C","D","E","F","G","A","B"],NAT=[0,2,4,5,7,9,11];
+  var SC={
+    ion:{l:[0,1,2,3,4,5,6],s:[0,2,4,5,7,9,11]},lyd:{l:[0,1,2,3,4,5,6],s:[0,2,4,6,7,9,11]},
+    mix:{l:[0,1,2,3,4,5,6],s:[0,2,4,5,7,9,10]},dor:{l:[0,1,2,3,4,5,6],s:[0,2,3,5,7,9,10]},
+    aeo:{l:[0,1,2,3,4,5,6],s:[0,2,3,5,7,8,10]},loc:{l:[0,1,2,3,4,5,6],s:[0,1,3,5,6,8,10]},
+    wh:{l:[0,1,2,3,4,5,5,6],s:[0,2,3,5,6,8,9,11]}};
+  var SN={ion:["Ionian","大調"],lyd:["Lydian","利底安"],mix:["Mixolydian","混合利底安"],dor:["Dorian","多里安"],aeo:["Aeolian","自然小調"],loc:["Locrian","洛克里安"],wh:["whole-half diminished","全半減音階"]};
+  var R=[
+   {c:"maj7",ct:[0,4,7,11],sc:"ion",alt:"lyd",zh:"Ionian 是主要選擇;也可用 Lydian(升四音)。",en:"Ionian is the main choice; Lydian (raised 4th) also works."},
+   {c:"7",ct:[0,4,7,10],sc:"mix"},
+   {c:"m7",ct:[0,3,7,10],sc:"dor",alt:"aeo",zh:"Dorian 是主要選擇;也可用 Aeolian(降六音)。",en:"Dorian is the main choice; Aeolian (lowered 6th) also works."},
+   {c:"m7b5 (ø7)",ct:[0,3,6,10],sc:"loc"},
+   {c:"dim7",ct:[0,3,6,9],sc:"wh",zh:"七個調式裡沒有對應,用全半減音階。",en:"No church mode fits; use the whole-half diminished scale."},
+   {c:"dim",ct:[0,3,6],sc:"loc",zh:"減三和弦(1、降3、降5)在七個調式裡只有 Locrian 裝得下;實務上常當 dim7 彈,用全半減音階。",en:"The diminished triad (1, b3, b5) fits only Locrian among the seven modes; in practice it is often played as dim7 with the diminished scale."}];
+  var ROOTS=[0,1,2,3,4,5,6,7,8,9,10,11];
+  var CAND={0:["C"],1:["Db","C#"],2:["D"],3:["Eb","D#"],4:["E"],5:["F"],6:["F#","Gb"],7:["G"],8:["Ab","G#"],9:["A"],10:["Bb","A#"],11:["B"]};
+  var BLACK={1:["Db","C#"],3:["Eb","D#"],6:["F#","Gb"],8:["Ab","G#"],10:["Bb","A#"]};
+  function cands(k){var c=CAND[k];if(c.length<2)return c;if(CS_SPELL==="flat")return [k==6?"Gb":c[0]];if(CS_SPELL==="sharp")return [c[1]===undefined?c[0]:(k==6?"F#":c[1])];return c}
+  function acc(d){return d==0?"":d==1?"#":d==2?"##":d==-1?"b":"bb"}
+  function sp(rn,li,semi,k){var L0=(LET.indexOf(rn[0])+li)%7;var d=((k+semi-NAT[L0])%12+12)%12;if(d>6)d-=12;return [LET[L0]+acc(d),Math.abs(d)]}
+  function names(rn,sc,k){return sc.s.map(function(x,j){return sp(rn,sc.l[j],x,k)[0]})}
+  function cost(rn,sc,k){return sc.s.reduce(function(t,x,j){return t+sp(rn,sc.l[j],x,k)[1]},0)}
+  function pick(r,k){var c=cands(k),best=c[0],bc=1e9;c.forEach(function(n){var t=cost(n,SC[r.sc],k)+(r.alt?cost(n,SC[r.alt],k):0);if(t<bc){bc=t;best=n}});return best}
+  var K=0,ac=null,gain=null,timers=[],cur=null;
+  var keysel=document.getElementById("cs-key"),list=document.getElementById("cs-list"),stopbar=document.getElementById("cs-stop");
+  var labels=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+  function lab(k){var c=cands(k);return c.length?(CS_SPELL==="auto"?labels[k]:c[0]):labels[k]}
+  keysel.innerHTML=ROOTS.map(function(k){return '<option value="'+k+'">'+lab(k)+'</option>'}).join("");
+  function ctx(){if(!ac){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state!=="running")ac.resume();return ac}
+  function stop(){timers.forEach(clearTimeout);timers=[];if(gain&&ac){try{gain.gain.cancelScheduledValues(0);gain.gain.setTargetAtTime(0,ac.currentTime,.03)}catch(e){}}
+    if(cur){cur.classList.remove("play");cur.textContent=cur.getAttribute("data-l");cur=null}
+    stopbar.classList.remove("show");document.querySelectorAll(".cs-n.on").forEach(function(e){e.classList.remove("on")})}
+  function tone(semi,t0,dur,vol){var a=ac;semi+=(K>6?K-12:K);var f=261.6256*Math.pow(2,semi/12);
+    [[1,1],[2,.35],[3,.12]].forEach(function(p){var o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f*p[0];
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol*p[1],t0+.012);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);
+      o.connect(g);g.connect(gain);o.start(t0);o.stop(t0+dur+.05)})}
+  function prep(){var a=ctx();if(!a)return null;stop();gain=a.createGain();gain.gain.value=1;gain.connect(a.destination);return a}
+  function chord(i){var a=prep();if(!a)return 0;var t=a.currentTime+.05,r=R[i],v=.22/Math.sqrt(r.ct.length);r.ct.forEach(function(s){tone(s,t,2.2,v)});
+    var cs=document.querySelectorAll("#cs"+i+" .cs-row")[0].children,set={};r.ct.forEach(function(x){set[x]=1});
+    Array.prototype.forEach.call(cs,function(c){if(set[c.getAttribute("data-s")])c.classList.add("on")});return 2.2}
+  function scale(i,key){var a=prep();if(!a)return 0;var r=R[i],k=key||r.sc,sc=SC[k],seq=sc.s.concat([12]),up=seq.concat(seq.slice(0,-1).reverse()),step=.42,t=a.currentTime+.05;
+    var rows=document.querySelectorAll("#cs"+i+" .cs-row"),row=rows[key?1:0].children;
+    up.forEach(function(s,j){tone(s,t+j*step,.7,.2);timers.push(setTimeout(function(){Array.prototype.forEach.call(row,function(c){c.classList.remove("on")});var c=row[s===12?0:sc.s.indexOf(s)];if(c)c.classList.add("on")},j*step*1000))});
+    return up.length*step+.7}
+  window.csTg=function(b,i,key){if(b===cur){stop();return}var d=key===undefined?chord(i):scale(i,key||null);if(!d)return;b.setAttribute("data-l",b.textContent);b.textContent="■ 停止 Stop";b.classList.add("play");cur=b;stopbar.classList.add("show");timers.push(setTimeout(stop,d*1000+200))};
+  function cells(k,ct,rn){var sc=SC[k];return '<div class="cs-row">'+names(rn,sc,K).map(function(n,j){return '<div class="cs-n'+(ct&&ct.indexOf(sc.s[j])>-1?' ct':'')+'" data-s="'+sc.s[j]+'">'+n+'</div>'}).join("")+'</div>'}
+  function head(rn,k){return '<span class="cs-sc"><span class="ar">→</span> '+rn+' '+(k==="wh"?'全半減音階<span class="lat">whole-half diminished</span>':SN[k][0]+'<span class="lat">'+SN[k][1]+'</span>')+'</span>'}
+  function render(){stop();list.innerHTML=R.map(function(r,i){var rn=pick(r,K);
+    return '<div class="cs-card" id="cs'+i+'"><div class="cs-hd"><span class="cs-ch">'+rn+r.c+'</span>'+head(rn,r.sc)+'</div>'+cells(r.sc,r.ct,rn)+
+     (r.zh?'<div class="cs-note">'+r.zh+'<br>'+r.en+'</div>':'')+
+     (r.alt?'<div class="cs-hd" style="margin-top:10px"><span class="cs-sc"><span class="ar">另一選擇 Alternative:</span> '+rn+' '+SN[r.alt][0]+'<span class="lat">'+SN[r.alt][1]+'</span></span></div>'+cells(r.alt,r.ct,rn):'')+
+     '<div class="cs-btns"><button class="cs-b" type="button" onclick="csTg(this,'+i+')">▶ 和弦 Chord</button><button class="cs-b" type="button" onclick="csTg(this,'+i+',0)">▶ 音階 Scale</button>'+
+     (r.alt?'<button class="cs-b" type="button" onclick="csTg(this,'+i+',\''+r.alt+'\')">▶ '+rn+' '+SN[r.alt][0]+'</button>':'')+'</div></div>'}).join("")}
+  keysel.onchange=function(){K=+keysel.value;render()};stopbar.onclick=stop;render();
 })();
 </script>
 </body>
